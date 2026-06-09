@@ -1,0 +1,9 @@
+target/
+*.class
+*.jar
+*.war
+.env
+.idea/
+*.iml
+*.xml.versionsBackup
+application-local.yml
