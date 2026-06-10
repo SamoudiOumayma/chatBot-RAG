@@ -37,6 +37,27 @@ public class IndexationJob extends BaseEntity {
 
     private String tenantId;
 
+  // ─────────────────────────────────────────────
+  // Méthodes métier : transitions d'état
+  // ─────────────────────────────────────────────
+
+  public void markRunning() {
+    this.status = JobStatus.RUNNING;
+    this.startedAt = LocalDateTime.now();
+  }
+
+  public void markSuccess(int chunks) {
+    this.status = JobStatus.SUCCESS;
+    this.chunksCount = chunks;
+    this.finishedAt = LocalDateTime.now();
+  }
+
+  public void markFailed(String error) {
+    this.status = JobStatus.FAILED;
+    this.errorMessage = error;
+    this.finishedAt = LocalDateTime.now();
+  }
+
   @Override
   public boolean equals(Object o) {
     if (o == null || getClass() != o.getClass()) return false;
