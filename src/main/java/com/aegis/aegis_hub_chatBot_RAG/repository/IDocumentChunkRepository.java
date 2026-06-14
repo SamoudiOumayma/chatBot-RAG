@@ -31,4 +31,11 @@ public interface IDocumentChunkRepository extends IBaseRepository<DocumentChunk,
 
     @Query("SELECT COUNT(d) FROM DocumentChunk d WHERE d.source = :source AND d.deleted = false")
     long countBySource(@Param("source") String source);
+
+    @Query("SELECT d FROM DocumentChunk d WHERE (d.tenantId = :tenantId OR d.tenantId IS NULL) AND d.deleted = false ORDER BY d.createdAt DESC")
+    List<DocumentChunk> findByTenantIdOrTenantIdIsNull(@Param("tenantId") String tenantId);
+
+    @Modifying
+    @Query("UPDATE DocumentChunk d SET d.deleted = true WHERE d.sourceType = :sourceType AND d.tenantId = :tenantId AND d.deleted = false")
+    void deleteBySourceTypeAndTenantId(@Param("sourceType") SourceType sourceType, @Param("tenantId") String tenantId);
 }

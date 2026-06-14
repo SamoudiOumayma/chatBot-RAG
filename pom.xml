@@ -139,6 +139,12 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<!-- Apache Commons Codec (DigestUtils.sha256Hex pour le cache Redis) -->
+		<dependency>
+			<groupId>commons-codec</groupId>
+			<artifactId>commons-codec</artifactId>
+		</dependency>
+
 		<!-- Test -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -2,6 +2,9 @@ package com.aegis.aegis_hub_chatBot_RAG.repository;
 
 import com.aegis.aegis_hub_chatBot_RAG.domain.AuditLog;
 import com.aegis.aegis_hub_chatBot_RAG.domain.enumeration.LlmProvider;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -26,4 +29,13 @@ public interface IAuditLogRepository extends IBaseRepository<AuditLog, UUID> {
     List<AuditLog> findByTenantIdAndTimestampBetween(@Param("tenantId") String tenantId,
                                                       @Param("from") LocalDateTime from,
                                                       @Param("to") LocalDateTime to);
+
+    @Query("SELECT a FROM AuditLog a WHERE a.tenantId = :tenantId AND a.userId = :userId AND a.deleted = false ORDER BY a.timestamp DESC")
+    Page<AuditLog> findByTenantIdAndUserId(@Param("tenantId") String tenantId,
+                                           @Param("userId") String userId,
+                                           Pageable pageable);
+
+    @Modifying
+    @Query("UPDATE AuditLog a SET a.deleted = true WHERE a.tenantId = :tenantId AND a.userId = :userId AND a.deleted = false")
+    void deleteByTenantIdAndUserId(@Param("tenantId") String tenantId, @Param("userId") String userId);
 }

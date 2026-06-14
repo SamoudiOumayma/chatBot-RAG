@@ -31,4 +31,7 @@ public interface IIndexationJobRepository extends IBaseRepository<IndexationJob,
 
     @Query("SELECT j FROM IndexationJob j WHERE j.sourceType = :sourceType AND j.tenantId = :tenantId AND j.status = 'SUCCESS' ORDER BY j.createdAt DESC")
     Optional<IndexationJob> findLastSuccessfulJob(@Param("sourceType") SourceType sourceType, @Param("tenantId") String tenantId);
+
+    @Query("SELECT j FROM IndexationJob j WHERE j.sourceType = :sourceType ORDER BY j.createdAt DESC LIMIT 1")
+    Optional<IndexationJob> findTopBySourceTypeOrderByCreatedAtDesc(@Param("sourceType") SourceType sourceType);
 }
